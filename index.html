@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tracker Program 12 Minggu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tracker 12">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#14181f;--mute:#5d6675;--line:#e3e6eb;--acc:#0f766e;--accs:#e3f3f1;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--card:#171b22;--ink:#e8ebf0;--mute:#97a1b0;--line:#262c36;--acc:#2dd4bf;--accs:#12302d;--on:#06201d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1116;--card:#171b22;--ink:#e8ebf0;--mute:#97a1b0;--line:#262c36;--acc:#2dd4bf;--accs:#12302d;--on:#06201d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:18px 16px 110px}
+h1{font-size:22px;margin:0 0 2px;letter-spacing:-.3px}
+h2{font-size:13px;margin:22px 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+.sub{color:var(--mute);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .card{margin:0}
+.big{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.lbl{font-size:12px;color:var(--mute)}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .3s}
+.it{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer}
+.it .bx{flex:none;width:22px;height:22px;border:2px solid var(--line);border-radius:7px;margin-top:1px;position:relative}
+.it.on .bx{background:var(--acc);border-color:var(--acc)}
+.it.on .bx::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--on);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tx{display:flex;flex-direction:column}
+.tx b{font-weight:600}
+.tx small{color:var(--mute);font-size:12.5px}
+.it.on .tx b{color:var(--mute);text-decoration:line-through}
+.btn{background:var(--acc);color:var(--on);border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:var(--accs);color:var(--acc)}
+.btn.s{padding:6px 10px;font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+input,textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+textarea{min-height:90px;font-size:12px}
+.f{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.f label{font-size:12px;color:var(--mute);display:block;margin-bottom:3px}
+.wk{display:flex;gap:6px;align-items:flex-end;height:64px;margin-bottom:6px}
+.wk button{flex:1;background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:11px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.wk i{display:block;width:100%;background:var(--line);border-radius:5px;min-height:4px}
+.wk .p i{background:var(--acc)}
+.wk .sl{color:var(--ink);font-weight:700}
+.water{display:flex;align-items:center;justify-content:space-between}
+.water .big{min-width:70px;text-align:center}
+.rd{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rd:last-child{border:0}
+.rd.t{color:var(--acc);font-weight:700}
+.rd span:last-child{color:var(--mute);text-align:right}
+.rd.t span:last-child{color:var(--acc)}
+ul.l{margin:0;padding-left:18px;font-size:14px}
+ul.l li{margin:4px 0}
+svg text{fill:var(--mute);font-size:9px}
+.gl{stroke:var(--line);stroke-width:1}
+.ln{fill:none;stroke:var(--acc);stroke-width:2.2}
+.tg{stroke:var(--mute);stroke-width:1;stroke-dasharray:4 3}
+.dt{fill:var(--acc)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav.tabs button{flex:1;background:none;border:0;padding:10px 2px;font:inherit;font-size:12.5px;color:var(--mute);border-radius:10px;cursor:pointer}
+nav.tabs button.a{color:var(--acc);font-weight:700;background:var(--accs)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="tabs" id="tabs"></nav>
+<script>
+const KEY='prog12';
+const WT=10;
+const TGT=[73.5,71,69];
+const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const HRI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const FOKUS=['Fondasi. Bangun kebiasaan, hentikan minuman manis, catat berat badan tiap Senin pagi.','Peningkatan. Naikkan intensitas, batasi garam, mulai latihan kunyah empat kali seminggu.','Pemantapan. Latihan beban empat kali seminggu, pertahankan hasil dan rapikan bentuk tubuh.'];
+const HAB=[
+{id:'sarapan',t:'Sarapan berprotein',s:'Telur, nasi satu centong, sayur'},
+{id:'siang',t:'Makan siang tanpa gorengan',s:'Ayam atau ikan, sayur, nasi satu setengah centong'},
+{id:'malam',t:'Makan malam sebelum 21.00',s:'Nasi dikurangi, sayur diperbanyak'},
+{id:'manis',t:'Nol minuman manis',s:'Tanpa es teh manis, kopi sachet, dan soda'},
+{id:'garam',t:'Garam dan mi instan dibatasi',s:'Kurangi kuah asin, kerupuk, ikan asin'},
+{id:'postur',t:'Latihan postur dinding',s:'Tahan satu menit, tiga kali sehari'},
+{id:'tidur',t:'Tidur sebelum 22.00',s:'Target tujuh jam, HP dijauhkan 30 menit sebelum tidur'}
+];
+const BEBAN=['Squat 3 x 15','Push up 3 x 10 sampai 15','Lunges 3 x 12 per kaki','Plank 3 x 40 detik','Superman 3 x 12','Leg raise 3 x 12'];
+const PLAN={
+0:{n:'Istirahat aktif',d:'Jalan kaki dan peregangan',ex:['Jalan kaki 30 menit','Peregangan leher dan bahu 5 menit','Peregangan kaki 5 menit']},
+1:{n:'Lari ringan',d:'Lapangan futsal mess, 30 menit',ex:['Pemanasan 5 menit','Lari ringan 25 sampai 30 menit','Peregangan leher dan bahu 5 menit']},
+2:{n:'Beban seluruh tubuh',d:'Hari libur kerja, 45 menit',ex:BEBAN.concat(['Jalan santai 20 menit'])},
+3:{n:'Core dan dada',d:'Push up, plank, sit up',ex:['Push up 4 x 12','Plank 4 x 45 detik','Sit up 3 x 20','Leg raise 3 x 12','Peregangan 5 menit']},
+4:{n:'Lari interval',d:'20 menit',ex:['Pemanasan 5 menit','Lari cepat 1 menit, jalan 1 menit, ulang 8 kali','Pendinginan 5 menit']},
+5:{n:'Beban seluruh tubuh',d:'40 menit',ex:BEBAN},
+6:{n:'Futsal atau lari santai',d:'30 menit',ex:['Futsal atau lari santai 30 menit','Peregangan 5 menit']}
+};
+const MENU=[['Sarapan','Telur orak arik dan nasi, atau oatmeal, pisang, dan telur'],['Makan siang','Nasi, ayam panggang atau goreng tanpa tepung, tumis sayur'],['Makan malam','Ikan bakar atau pepes, tempe, lalab atau sayur bening'],['Selingan','Pisang, apel, kacang rebus, yoghurt tawar']];
+const HINDARI=['Minuman manis dan soda','Gorengan dan makanan bertepung','Makan besar setelah jam 21.00','Begadang','Suplemen pembakar lemak dan diet ekstrem'];
+
+const ymd=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const pd=s=>new Date(s+'T00:00:00');
+const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const fd=s=>{const d=pd(s);return HRI[d.getDay()]+', '+d.getDate()+' '+BLN[d.getMonth()]+' '+d.getFullYear()};
+const sd=s=>{const d=pd(s);return d.getDate()+' '+BLN[d.getMonth()]};
+const nf=n=>String(Math.round(n*10)/10).replace('.',',');
+const today=()=>ymd(new Date());
+
+function def(){const t=today();return{start:t,days:{},wt:[{d:t,w:76,c:null}],ph:{}}}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.start&&o.wt)return o}}catch(e){}return def()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+let S=load(),tab='home',sel=today(),showExp=false,confirmRst=false,msg='';
+
+const idx=d=>Math.round((pd(d)-pd(S.start))/864e5);
+const wk=d=>Math.min(12,Math.max(1,Math.floor(idx(d)/7)+1));
+const mo=d=>Math.min(3,Math.max(1,Math.floor(idx(d)/28)+1));
+const get=d=>S.days[d]||{c:{},w:0,e:{}};
+const mut=d=>{if(!S.days[d])S.days[d]={c:{},w:0,e:{}};return S.days[d]};
+const sorted=()=>S.wt.slice().sort((a,b)=>a.d<b.d?-1:1);
+
+function items(d){
+ const r=get(d),dow=pd(d).getDay(),p=PLAN[dow];
+ const a=HAB.map(h=>({id:h.id,t:h.t,s:h.s,on:!!r.c[h.id]}));
+ a.splice(3,0,{id:'olahraga',t:'Olahraga hari ini selesai',s:p.n+', buka tab Latihan',on:p.ex.every((_,i)=>r.e[i]),go:1});
+ if(mo(d)>=2&&[1,3,5,6].includes(dow))a.push({id:'kunyah',t:'Latihan kunyah 10 menit',s:'Permen karet tanpa gula, sisi kiri dan kanan bergantian',on:!!r.c.kunyah});
+ a.push({id:'air',t:'Air putih '+WT+' gelas',s:'Sekitar 2,5 liter, atur di penghitung air',on:r.w>=WT,auto:1});
+ return a;
+}
+function pct(d){const a=items(d);return Math.round(a.filter(x=>x.on).length/a.length*100)}
+function streak(){let d=today(),n=0;if(pct(d)<70)d=add(d,-1);while(idx(d)>=0&&pct(d)>=70){n++;d=add(d,-1)}return n}
+
+function itemHtml(x){
+ const a=x.go?'tab':x.auto?'none':'chk',v=x.go?'train':x.id;
+ return '<button class="it'+(x.on?' on':'')+'" data-a="'+a+'" data-v="'+v+'"><span class="bx"></span><span class="tx"><b>'+x.t+'</b><small>'+x.s+'</small></span></button>';
+}
+
+function home(){
+ const t=today(),i=idx(t),p=PLAN[pd(t).getDay()],pc=pct(t),w=sorted(),cur=w[w.length-1].w,first=w[0].w,m=mo(t);
+ const head=i<0?'Program dimulai '+fd(S.start):i>=84?'Program 12 minggu selesai':'Minggu '+wk(t)+' dari 12, hari ke '+(i+1);
+ const prog=Math.min(100,Math.max(0,(i+1)/84*100));
+ const diff=cur-first,sisa=cur-TGT[2];
+ const a=items(t),done=a.filter(x=>x.on).length;
+ return '<h1>Program 12 Minggu</h1><div class="sub">'+fd(t)+'</div>'+
+ '<div class="card" style="margin-top:14px"><div class="row"><b>'+head+'</b><span class="sub">'+Math.round(prog)+' persen</span></div><div class="bar"><i style="width:'+prog+'%"></i></div><div class="sub" style="margin-top:10px">'+FOKUS[m-1]+'</div></div>'+
+ '<div class="grid"><div class="card"><div class="lbl">Checklist hari ini</div><div class="big">'+pc+'%</div><div class="sub">'+done+' dari '+a.length+' selesai</div></div>'+
+ '<div class="card"><div class="lbl">Streak</div><div class="big">'+streak()+' hari</div><div class="sub">Hari dengan skor 70 persen atau lebih</div></div>'+
+ '<div class="card"><div class="lbl">Berat terakhir</div><div class="big">'+nf(cur)+' kg</div><div class="sub">'+(diff<=0?'Turun ':'Naik ')+nf(Math.abs(diff))+' kg sejak awal</div></div>'+
+ '<div class="card"><div class="lbl">Menuju target</div><div class="big">'+(sisa>0?nf(sisa)+' kg':'Tercapai')+'</div><div class="sub">Target akhir 68 sampai 70 kg</div></div></div>'+
+ '<h2>Latihan hari ini</h2><div class="card"><div class="row"><div><b>'+p.n+'</b><div class="sub">'+p.d+'</div></div><button class="btn s" data-a="tab" data-v="train">Buka</button></div></div>'+
+ '<h2>Target berat bulan ini</h2><div class="card"><div class="row"><b>Bulan '+m+'</b><b>'+nf(TGT[m-1])+' kg</b></div></div>'+
+ '<button class="btn" style="width:100%;margin-top:6px" data-a="tab" data-v="check">Isi checklist hari ini</button>';
+}
+
+function check(){
+ const t=today(),r=get(sel),a=items(sel);
+ let strip='';
+ for(let k=-6;k<=0;k++){const d=add(sel,k),p=pct(d);strip+='<button data-a="sel" data-v="'+d+'" class="'+(d===sel?'sl':'')+'"><i style="height:'+Math.max(4,p*0.5)+'px;'+(p>=70?'background:var(--acc)':'')+'"></i>'+HRI[pd(d).getDay()].slice(0,3)+'</button>'}
+ const i=idx(sel);
+ return '<h1>Checklist Harian</h1><div class="nav"><button class="btn g s" data-a="day" data-v="-1">Sebelumnya</button><div style="text-align:center"><b>'+fd(sel)+'</b><div class="sub">'+(i<0?'Sebelum program':i>=84?'Setelah program':'Minggu '+wk(sel)+', hari ke '+(i+1))+'</div></div><button class="btn g s" data-a="day" data-v="1"'+(sel>=t?' disabled style="opacity:.4"':'')+'>Berikutnya</button></div>'+
+ '<div class="card"><div class="wk">'+strip+'</div><div class="row"><span class="sub">Skor hari ini</span><b>'+pct(sel)+'%</b></div><div class="bar"><i style="width:'+pct(sel)+'%"></i></div></div>'+
+ '<h2>Penghitung air</h2><div class="card water"><button class="btn g" data-a="wm">Kurang</button><div style="text-align:center"><div class="big">'+r.w+' gelas</div><div class="sub">'+nf(r.w*0.25)+' liter dari 2,5 liter</div></div><button class="btn" data-a="wp">Tambah</button></div>'+
+ '<h2>Kebiasaan</h2>'+a.map(itemHtml).join('');
+}
+
+function train(){
+ const dow=pd(sel).getDay(),p=PLAN[dow],r=get(sel);
+ const n=p.ex.filter((_,i)=>r.e[i]).length;
+ let wkl='';
+ [1,2,3,4,5,6,0].forEach(k=>{wkl+='<div class="rd'+(k===dow?' t':'')+'"><span>'+HRI[k]+'</span><span>'+PLAN[k].n+'</span></div>'});
+ return '<h1>Latihan</h1><div class="sub">'+fd(sel)+'</div>'+
+ '<div class="card" style="margin-top:14px"><div class="row"><div><b>'+p.n+'</b><div class="sub">'+p.d+'</div></div><b>'+n+' dari '+p.ex.length+'</b></div><div class="bar"><i style="width:'+(n/p.ex.length*100)+'%"></i></div></div>'+
+ p.ex.map((e,i)=>'<button class="it'+(r.e[i]?' on':'')+'" data-a="ex" data-v="'+i+'"><span class="bx"></span><span class="tx"><b>'+e+'</b></span></button>').join('')+
+ '<h2>Jadwal mingguan</h2><div class="card">'+wkl+'</div>'+
+ '<div class="sub">Naikkan repetisi atau durasi sedikit setiap dua minggu. Kalau nyeri sendi rahang, pusing, atau lemas berlebihan, kurangi intensitas dan periksa ke puskesmas.</div>';
+}
+
+function chart(){
+ const w=sorted(),W=320,H=160,pl=30,pr=8,pt=10,pb=20;
+ const vals=w.map(x=>x.w).concat([TGT[2]]);
+ const lo=Math.floor(Math.min(...vals)-1),hi=Math.ceil(Math.max(...vals)+1);
+ const X=d=>pl+Math.max(0,Math.min(84,idx(d)))/84*(W-pl-pr);
+ const Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+ const step=Math.max(1,Math.round((hi-lo)/4));
+ let g='';
+ for(let v=lo;v<=hi;v+=step)g+='<line class="gl" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text x="'+(pl-4)+'" y="'+(Y(v)+3)+'" text-anchor="end">'+v+'</text>';
+ [0,28,56,84].forEach(k=>{g+='<text x="'+(pl+k/84*(W-pl-pr))+'" y="'+(H-5)+'" text-anchor="middle">Mgg '+k/7+'</text>'});
+ g+='<line class="tg" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(TGT[2])+'" y2="'+Y(TGT[2])+'"/>';
+ g+='<polyline class="ln" points="'+w.map(x=>X(x.d)+','+Y(x.w)).join(' ')+'"/>';
+ w.forEach(x=>{g+='<circle class="dt" cx="'+X(x.d)+'" cy="'+Y(x.w)+'" r="3"/>'});
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Grafik berat badan">'+g+'</svg>';
+}
+
+function prog(){
+ const w=sorted(),rev=w.slice().reverse();
+ let ph='';
+ for(let k=0;k<=6;k++){const d=add(S.start,k*14);ph+='<button class="it'+(S.ph[k]?' on':'')+'" data-a="ph" data-v="'+k+'"><span class="bx"></span><span class="tx"><b>Foto progres minggu '+k*2+'</b><small>'+fd(d)+', wajah depan dan samping, cahaya dan jarak sama</small></span></button>'}
+ const wa=w.filter(x=>x.c);
+ return '<h1>Progres</h1><div class="sub">Timbang tiap Senin pagi, setelah buang air kecil dan sebelum makan.</div>'+
+ '<div class="card" style="margin-top:14px">'+chart()+'<div class="sub">Garis putus putus menunjukkan target 69 kg.</div></div>'+
+ '<h2>Catat pengukuran</h2><div class="card"><div class="f"><div><label>Tanggal</label><input type="date" id="fd" value="'+today()+'"></div><div><label>Berat kg</label><input type="number" id="fw" step="0.1" inputmode="decimal"></div><div><label>Pinggang cm</label><input type="number" id="fc" step="0.1" inputmode="decimal"></div></div><button class="btn" style="width:100%" data-a="addw">Simpan</button>'+(msg?'<div class="sub" style="margin-top:8px">'+msg+'</div>':'')+'</div>'+
+ '<h2>Riwayat</h2><div class="card">'+rev.map((x,j)=>'<div class="rd"><span>'+sd(x.d)+'</span><span>'+nf(x.w)+' kg'+(x.c?', pinggang '+nf(x.c)+' cm':'')+' <button class="btn g s" data-a="delw" data-v="'+x.d+'">Hapus</button></span></div>').join('')+'</div>'+
+ (wa.length>1?'<div class="sub">Lingkar pinggang berubah '+nf(wa[wa.length-1].c-wa[0].c)+' cm sejak pengukuran pertama.</div>':'')+
+ '<h2>Foto dua mingguan</h2>'+ph;
+}
+
+function more(){
+ const m=mo(today());
+ return '<h1>Panduan</h1><div class="sub">Ringkasan aturan program</div>'+
+ '<h2>Target harian</h2><div class="card"><div class="rd"><span>Kalori</span><span>2.000 sampai 2.100 kkal</span></div><div class="rd"><span>Protein</span><span>120 sampai 130 gram</span></div><div class="rd"><span>Air putih</span><span>2,5 sampai 3 liter</span></div><div class="rd"><span>Tidur</span><span>7 jam atau lebih</span></div><div class="rd"><span>Laju turun berat</span><span>0,5 sampai 0,7 kg per minggu</span></div></div>'+
+ '<h2>Target berat per bulan</h2><div class="card">'+TGT.map((v,k)=>'<div class="rd'+(k+1===m?' t':'')+'"><span>Akhir bulan '+(k+1)+'</span><span>'+nf(v)+' kg</span></div>').join('')+'</div>'+
+ '<h2>Contoh menu</h2><div class="card">'+MENU.map(x=>'<div class="rd"><span>'+x[0]+'</span><span>'+x[1]+'</span></div>').join('')+'</div>'+
+ '<h2>Yang dihindari</h2><div class="card"><ul class="l">'+HINDARI.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+
+ '<div class="sub">Kalau berat tidak bergerak selama dua minggu, kurangi sekitar 150 kkal. Kalau turun lebih dari 1 kg per minggu, tambah porsi nasi sedikit.</div>'+
+ '<h2>Pengaturan</h2><div class="card"><label class="lbl">Tanggal mulai program</label><input type="date" id="st" value="'+S.start+'"><div class="row" style="margin-top:12px"><button class="btn g s" data-a="exp">'+(showExp?'Tutup data':'Ekspor data')+'</button><button class="btn g s" data-a="rst">'+(confirmRst?'Tekan lagi untuk hapus semua':'Reset semua data')+'</button></div>'+
+ (showExp?'<textarea id="ex" style="margin-top:12px" readonly>'+JSON.stringify(S)+'</textarea><div class="sub" style="margin:8px 0">Untuk memulihkan data, tempel hasil ekspor di kotak ini lalu tekan impor.</div><textarea id="im" placeholder="Tempel data di sini"></textarea><button class="btn s" style="margin-top:8px" data-a="imp">Impor</button>':'')+
+ '</div><div class="sub" style="margin-top:10px">Data tersimpan di browser perangkat ini saja.</div>';
+}
+
+const TABS=[['home','Beranda'],['check','Harian'],['train','Latihan'],['prog','Progres'],['more','Panduan']];
+const VIEW={home,check,train,prog,more};
+function render(){
+ document.getElementById('app').innerHTML=VIEW[tab]();
+ document.getElementById('tabs').innerHTML=TABS.map(t=>'<button class="'+(t[0]===tab?'a':'')+'" data-a="tab" data-v="'+t[0]+'">'+t[1]+'</button>').join('');
+}
+
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-a]');if(!el)return;
+ const a=el.dataset.a,v=el.dataset.v;
+ if(a==='none')return;
+ if(a==='tab'){tab=v;msg='';window.scrollTo(0,0)}
+ else if(a==='chk'){const r=mut(sel);r.c[v]=!r.c[v];save()}
+ else if(a==='ex'){const r=mut(sel);r.e[v]=!r.e[v];save()}
+ else if(a==='wp'){const r=mut(sel);r.w=Math.min(20,r.w+1);save()}
+ else if(a==='wm'){const r=mut(sel);r.w=Math.max(0,r.w-1);save()}
+ else if(a==='day'){const n=add(sel,+v);if(n<=today())sel=n}
+ else if(a==='sel'){sel=v}
+ else if(a==='ph'){S.ph[v]=!S.ph[v];save()}
+ else if(a==='delw'){S.wt=S.wt.filter(x=>x.d!==v);if(!S.wt.length)S.wt=[{d:S.start,w:76,c:null}];save()}
+ else if(a==='addw'){
+  const d=document.getElementById('fd').value,w=parseFloat(document.getElementById('fw').value),c=parseFloat(document.getElementById('fc').value);
+  if(!d||!(w>30&&w<250)){msg='Isi tanggal dan berat badan dengan benar.'}
+  else{S.wt=S.wt.filter(x=>x.d!==d);S.wt.push({d:d,w:w,c:c>0?c:null});save();msg='Pengukuran tersimpan.'}
+ }
+ else if(a==='exp'){showExp=!showExp}
+ else if(a==='imp'){
+  try{const o=JSON.parse(document.getElementById('im').value);if(o&&o.start&&o.wt){S=o;save();showExp=false}}catch(err){}
+ }
+ else if(a==='rst'){if(confirmRst){S=def();save();confirmRst=false;sel=today()}else{confirmRst=true}}
+ render();
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='st'&&e.target.value){S.start=e.target.value;save();render()}
+});
+render();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})}
+</script>
+</body>
+</html>
